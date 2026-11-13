@@ -32,6 +32,9 @@ export const profile = {
 export const advisor = { name: 'Mainack Mondal', url: 'https://cse.iitkgp.ac.in/~mainack/' }
 
 export const news = [
+  {
+    date: 'Nov 2026', text: 'Received Early carrier Google PhD Fellowship in "Privacy, Safety, and Security" track for 2026',
+  },
   { date: 'June 2026', text: 'Our paper on kernel lock-in in SOHO devices accepted at USENIX Security 2026.' },
   { date: 'Feb 2026', text: 'Instructor for the AI & Big Data training program for Indian Statistical Service officers.(IITKGP & MoSPI)' },
   { date: 'Feb 2026', text: 'Invited to give a lightning talk at ACM India ARCS 2026, IIT Hyderabad.' },
@@ -80,6 +83,20 @@ export const education = [
 ]
 
 export const awards = [
+  //   {
+  //   title: 'Google PhD Fellowship 2026',
+  //   note: 'Awarded the Google PhD Fellowship in Security and Privacy track for 2026',
+  //   kind: 'award',
+  //   url: 'https://research.google/programs-and-events/phd-fellowship/recipients/',
+  //   image:'/images/rsday26.jpg'
+  // },
+  {
+    title: 'Google PhD Fellowship 2026',
+    note: 'Awarded the (Early career) Google PhD Fellowship in Privacy, Safety, and Security track for 2026',
+    kind: 'grant',
+    url: 'https://research.google/programs-and-events/phd-fellowship/recipients/',
+    // image:'/images/rsday26.jpg'
+  },
   { title: 'Organizing Committee, ACM ASIACCS 2026', note: 'Part of the team organizing ACM AsiaCCS 2026, hosted at Bangalore, INDIA', kind: 'service', image: '/images/asiaccs26.jpg' },
   { title: 'Poster presentation', note: 'Research Scholar Day, Dept of CSE, IITKGP', kind: 'poster', image: '/images/rsday26.jpg' },
   { title: 'Lightning talk, ACM India ARCS 2026', note: 'Invited speaker, IIT Hyderabad', kind: 'talk', image: '/images/arcs26.jpg' },

@@ -7,7 +7,7 @@ import SocialLinks from '../components/SocialLinks.jsx'
 import HeroGrid from '../components/HeroGrid.jsx'
 import { profile, advisor, news, publications } from '../data/content.js'
 
-const rotating = ['usable security & privacy', 'developer-centric security and privacy', 'open-source supply chains',  'location-related privacy and security']
+const rotating = ['usable security & privacy', 'developer-centric security and privacy', 'open-source supply chains', 'location-related privacy and security']
 
 const stats = [
   { value: '2', label: 'USENIX Security papers', Icon: BookOpen },
@@ -133,11 +133,17 @@ export default function Home() {
               <a href={advisor.url} target="_blank" rel="noreferrer" className="font-medium text-accent-600 underline decoration-accent-300 underline-offset-4 hover:decoration-2 dark:text-accent-300">
                 {advisor.name}
               </a>
-              . I work on developer-centric usable security: understanding how developers report, triage and fix security
+              and a recipient of the
+              <a
+                href="https://research.google/programs-and-events/phd-fellowship/recipients/"
+                target="_blank"
+                rel="noreferrer"
+                className="font-semibold bg-gradient-to-r from-accent-600 to-fuchsia-500 bg-clip-text text-transparent hover:underline dark:from-accent-300 dark:to-fuchsia-300"
+              >{" "}Google PhD Fellowship (2026)</a>. I work on developer-centric usable security: understanding how developers report, triage and fix security
               problems in open-source software, and building tools that make the ecosystem safer and friendlier for them. I also study norms around how location data should be shared and used, and the security of small office/home office (SOHO) devices, where supply-chain dependencies lock firmware into outdated, vulnerable Linux kernels.
-              I am a part of the {" "} 
+              I am a part of the {" "}
               <a href="https://cnerg-iitkgp.github.io/" className="font-medium text-accent-600 underline decoration-accent-300 underline-offset-4 hover:decoration-2 dark:text-accent-300">
-                CNeRG Lab 
+                CNeRG Lab
               </a>
               {" "} at IIT Kharagpur.
             </p>
@@ -218,27 +224,27 @@ export default function Home() {
                 </div>
               </div>
               <address className="not-italic">
-  <a
-    href={profile.mapUrl}
-    target="_blank"
-    rel="noreferrer"
-    className="mb-2 inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-wide text-accent-300 hover:text-white"
-  >
-    <MapPin size={15} /> Find me at
-  </a>
-  {profile.address.map((line) => (
-    <p key={line} className="leading-relaxed">{line}</p>
-  ))}
-  <a
-    href={profile.mapUrl}
-    target="_blank"
-    rel="noreferrer"
-    className="group mt-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-white transition hover:border-accent-300 hover:bg-white/10"
-  >
-    <Navigation size={15} className="text-accent-300 transition-transform group-hover:rotate-12" />
-    Open in Google Maps
-  </a>
-</address>
+                <a
+                  href={profile.mapUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mb-2 inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-wide text-accent-300 hover:text-white"
+                >
+                  <MapPin size={15} /> Find me at
+                </a>
+                {profile.address.map((line) => (
+                  <p key={line} className="leading-relaxed">{line}</p>
+                ))}
+                <a
+                  href={profile.mapUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group mt-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-white transition hover:border-accent-300 hover:bg-white/10"
+                >
+                  <Navigation size={15} className="text-accent-300 transition-transform group-hover:rotate-12" />
+                  Open in Google Maps
+                </a>
+              </address>
             </div>
           </div>
         </Reveal>
