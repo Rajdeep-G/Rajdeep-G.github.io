@@ -131,7 +131,7 @@ export default function Home() {
             <p>
               I’m a Ph.D. student in Computer Science &amp; Engineering at IIT Kharagpur, advised by{' '}
               <a href={advisor.url} target="_blank" rel="noreferrer" className="font-medium text-accent-600 underline decoration-accent-300 underline-offset-4 hover:decoration-2 dark:text-accent-300">
-                {advisor.name}
+                {advisor.name}{" "}
               </a>
               and a recipient of the
               <a
