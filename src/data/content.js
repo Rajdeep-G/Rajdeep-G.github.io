@@ -33,7 +33,7 @@ export const advisor = { name: 'Mainack Mondal', url: 'https://cse.iitkgp.ac.in/
 
 export const news = [
   {
-    date: 'Nov 2026', text: 'Received Early carrier Google PhD Fellowship in "Privacy, Safety, and Security" track for 2026',
+    date: 'Nov 2026', text: 'Received Early career Google PhD Fellowship in "Privacy, Safety, and Security" track for 2026',
   },
   { date: 'June 2026', text: 'Our paper on kernel lock-in in SOHO devices accepted at USENIX Security 2026.' },
   { date: 'Feb 2026', text: 'Instructor for the AI & Big Data training program for Indian Statistical Service officers.(IITKGP & MoSPI)' },
