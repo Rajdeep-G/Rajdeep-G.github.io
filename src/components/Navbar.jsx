@@ -12,6 +12,7 @@ const links = [
   { to: '/experience', label: 'Experience' },
   { to: '/projects', label: 'Projects' },
   { to: '/publications', label: 'Publications' },
+  { to: '/misc', label: 'Misc' },
 ]
 
 export default function Navbar() {
@@ -41,7 +42,7 @@ export default function Navbar() {
           <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-accent-500 to-fuchsia-500 text-sm font-bold text-white shadow-md shadow-accent-500/30 transition-transform group-hover:rotate-6">
             RG
           </span>
-          <span className="hidden sm:inline">{profile.name}</span>
+          <span className="hidden whitespace-nowrap sm:inline md:hidden lg:inline">{profile.name}</span>
         </Link>
 
         <ul className="hidden items-center gap-1 md:flex">
@@ -51,7 +52,7 @@ export default function Navbar() {
                 to={l.to}
                 aria-current={isCurrent(l.to) ? 'page' : undefined}
                 className={() =>
-                  `relative isolate rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
+                  `relative isolate rounded-full px-2.5 py-1.5 lg:px-3 text-sm font-medium transition-colors ${
                     isCurrent(l.to) ? 'text-slate-900 dark:text-white' : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                   }`
                 }

@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { profile, advisor, education, experience, projects, publications, awards, news } from '../data/content.js'
+import { sortedPosts } from '../data/misc.js'
 import { setTheme, copyText, scholarCiteUrl } from '../lib/events.js'
 
 const USER = 'guest'
@@ -34,7 +35,7 @@ const FS = {
       'news.txt': () => news.map((n) => `[${n.date}] ${n.text}`),
       'cv.pdf': 'open-cv',
     },
-    dirs: ['education', 'experience', 'projects', 'publications'],
+    dirs: ['education', 'experience', 'projects', 'publications', 'misc'],
   },
   education: {
     page: '/education',
@@ -71,6 +72,15 @@ const FS = {
           ...p.links.map((l) => `${l.label.padEnd(8)} [[${l.url}|${l.url}]]`),
           `${'BibTeX'.padEnd(8)} [[${scholarCiteUrl(p)}|Google Scholar → Cite → BibTeX]]`,
         ],
+      ]),
+    ),
+  },
+  misc: {
+    page: '/misc',
+    files: Object.fromEntries(
+      sortedPosts.map((p) => [
+        `${p.date}-${p.slug}.md`,
+        () => [`# ${p.title}`, [p.date, p.location].filter(Boolean).join(' · '), '', p.excerpt],
       ]),
     ),
   },

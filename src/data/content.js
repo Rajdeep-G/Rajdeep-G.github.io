@@ -32,14 +32,13 @@ export const profile = {
 export const advisor = { name: 'Mainack Mondal', url: 'https://cse.iitkgp.ac.in/~mainack/' }
 
 export const news = [
-  {
-    date: 'Nov 2026', text: 'Received Early career Google PhD Fellowship in "Privacy, Safety, and Security" track for 2026',
-  },
+  { date: 'Dec 2026', text: 'Our joint work on developer challenges in Consent Management Platforms (CMPs) has been accepted at USENIX Security 2027',},
+  { date: 'Nov 2026', text: 'Received Early career Google PhD Fellowship in "Privacy, Safety, and Security" track for 2026',},
   { date: 'June 2026', text: 'Our paper on kernel lock-in in SOHO devices accepted at USENIX Security 2026.' },
-  { date: 'Feb 2026', text: 'Instructor for the AI & Big Data training program for Indian Statistical Service officers.(IITKGP & MoSPI)' },
+  // { date: 'Feb 2026', text: 'Instructor for the AI & Big Data training program for Indian Statistical Service officers.(IITKGP & MoSPI)' },
   { date: 'Feb 2026', text: 'Invited to give a lightning talk at ACM India ARCS 2026, IIT Hyderabad.' },
   { date: 'Aug 2025', text: 'Presented our npm security issue reporting paper appeared at USENIX Security 2025.' },
-  { date: 'July 2025', text: 'Received Google Travel Grant (USD 2,750) for attending USENIX Security 2025 at Seattle, WA.' }
+  // { date: 'July 2025', text: 'Received Google Travel Grant (USD 2,750) for attending USENIX Security 2025 at Seattle, WA.' }
   // { date: 'Jun 2025', text: 'Started my Ph.D. at IIT Kharagpur after completing my M.Tech (CGPA 9.76, Dept. rank 3).' },
 ]
 
@@ -160,6 +159,7 @@ const niloy = { name: 'Prof. Niloy Ganguly', url: 'http://www.facweb.iitkgp.ac.i
 const mainack = { name: 'Prof. Mainack Mondal', url: 'https://cse.iitkgp.ac.in/~mainack/' }
 
 export const service = [
+  { role: 'Artifact Evaluation Committee Member', venue: 'USENIX Security 2027' },
   { role: 'Artifact Evaluation Committee Member', venue: 'ACM CCS 2026 (B)' },
   { role: 'Artifact Evaluation Committee Member', venue: 'USENIX Security 2026' },
   { role: 'Organizing Committee', venue: 'ACM ASIACCS 2026' },
@@ -266,6 +266,21 @@ export const projects = [
 
 // Set `me: true` on your own name so it is highlighted.
 export const publications = [
+  {
+    title:
+      "[To appear] 'The Most Frustrating Thing I've Ever Worked On': Data-driven Understanding of Developer Challenges in Consent Management Implementation within Web Ecosystem",
+    authors: ['Gayatri Priyadarsini Kancherla', 'Subhrajit Das', 'Rajdeep Ghosh',  'Mainack Mondal','Abhishek Bichhawat'],
+    venue: 'USENIX Security 2027',
+    year: 2027,
+    tier: 'CORE A*',
+    // TODO: replace with the paper's USENIX presentation page and add an arXiv link once available.
+    links: [
+      { label: 'PDF', url: '' },
+      { label: 'arXiv', url: '' },
+      { label: 'Dataset', url: '' },
+      { label: 'Poster', url: '' },
+    ],
+  },
   {
     title:
       'Anchors that Don’t Lift: Understanding Supply Chain Driven Kernel Lock-In and Governance-Mediated Mitigation Strategies in SOHO Devices',

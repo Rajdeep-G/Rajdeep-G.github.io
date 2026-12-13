@@ -38,6 +38,7 @@ export default function Lightbox({ images, index, onChange, onClose, caption }) 
           exit={{ opacity: 0 }}
           onClick={onClose}
           role="dialog"
+          data-lightbox
           aria-modal="true"
           aria-label={caption ? `${caption} photos` : 'Photos'}
         >

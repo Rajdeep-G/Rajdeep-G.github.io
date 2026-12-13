@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import Navbar from './components/Navbar.jsx'
@@ -10,6 +10,8 @@ import Education from './pages/Education.jsx'
 import Experience from './pages/Experience.jsx'
 import Projects from './pages/Projects.jsx'
 import Publications from './pages/Publications.jsx'
+import Misc from './pages/Misc.jsx'
+import MiscPost, { MiscPostModal } from './pages/MiscPost.jsx'
 import NotFound from './pages/NotFound.jsx'
 import { routes, notFound } from './seo.js'
 
@@ -17,9 +19,15 @@ import { routes, notFound } from './seo.js'
 export default function App() {
   const location = useLocation()
   const path = location.pathname.replace(/\/+$/, '') || '/'
+  // Set when a Misc post was clicked on /misc: the list stays underneath and the post opens as an overlay.
+  const background = location.state?.backgroundLocation
+  const pagePath = background ? background.pathname.replace(/\/+$/, '') || '/' : path
 
+  // Don't jump to the top when opening or closing an overlay, only on real page changes.
+  const wasOverlay = useRef(false)
   useEffect(() => {
-    window.scrollTo(0, 0)
+    if (!background && !wasOverlay.current) window.scrollTo(0, 0)
+    wasOverlay.current = Boolean(background)
     document.title = (routes[path === '/about' ? '/' : path] ?? notFound).title
   }, [path])
 
@@ -46,16 +54,23 @@ export default function App() {
         <Navbar />
         <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 pb-24 pt-10 sm:px-6 sm:pt-16">
           <AnimatePresence mode="wait">
-            <Routes location={location} key={path}>
+            <Routes location={background ?? location} key={pagePath}>
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<Home />} />
               <Route path="/education" element={<Education />} />
               <Route path="/experience" element={<Experience />} />
               <Route path="/projects" element={<Projects />} />
               <Route path="/publications" element={<Publications />} />
+              <Route path="/misc" element={<Misc />} />
+              <Route path="/misc/:slug" element={<MiscPost />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </AnimatePresence>
+          {background && (
+            <Routes>
+              <Route path="/misc/:slug" element={<MiscPostModal />} />
+            </Routes>
+          )}
         </main>
         <Footer />
         <CommandPalette />

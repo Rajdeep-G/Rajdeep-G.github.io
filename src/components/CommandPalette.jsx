@@ -3,12 +3,13 @@ import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
-  Search, FileText, Home, GraduationCap, Briefcase, FolderGit2, BookOpen, Mail, Moon, SquareTerminal,
+  Search, FileText, Home, Camera, GraduationCap, Briefcase, FolderGit2, BookOpen, Mail, Moon, SquareTerminal,
   ArrowUpRight, Quote, CornerDownLeft, Check,
 } from 'lucide-react'
 import { FaGithub, FaLinkedin, FaXTwitter } from 'react-icons/fa6'
 import { SiGooglescholar } from 'react-icons/si'
 import { profile, publications, projects } from '../data/content.js'
+import { sortedPosts } from '../data/misc.js'
 import { openTerminal, setTheme, copyText, scholarCiteUrl } from '../lib/events.js'
 
 // Every searchable thing on the site. `run` receives helpers from the palette.
@@ -19,7 +20,17 @@ function buildItems() {
     { title: 'Experience', to: '/experience', icon: Briefcase, keywords: 'internships teaching ta service' },
     { title: 'Projects', to: '/projects', icon: FolderGit2, keywords: 'research work' },
     { title: 'Publications', to: '/publications', icon: BookOpen, keywords: 'papers usenix' },
+    { title: 'Misc', to: '/misc', icon: Camera, keywords: 'blog posts articles conferences trips photos' },
   ].map((p) => ({ ...p, group: 'Pages', run: ({ go }) => go(p.to) }))
+
+  const miscPosts = sortedPosts.map((p) => ({
+    group: 'Misc',
+    title: p.title,
+    hint: p.location,
+    icon: Camera,
+    keywords: `${p.excerpt} ${(p.tags ?? []).join(' ')} ${p.date}`,
+    run: ({ go }) => go(`/misc/${p.slug}`),
+  }))
 
   const pubs = publications.map((p) => ({
     group: 'Publications',
@@ -68,7 +79,7 @@ function buildItems() {
     { title: 'X (Twitter)', url: profile.socials.x, icon: FaXTwitter },
   ].map((l) => ({ ...l, group: 'Links', hint: 'external', run: ({ open }) => open(l.url) }))
 
-  return [...pages, ...actions, ...pubs, ...projs, ...cites, ...links]
+  return [...pages, ...actions, ...pubs, ...projs, ...miscPosts, ...cites, ...links]
 }
 
 // Simple ranking: every query word must appear; title matches and prefix matches rank higher.

@@ -1,5 +1,7 @@
 // Per-page <title> and meta description. Used by the browser (App.jsx) and by the
 // build-time prerender (scripts/prerender.mjs), so search engines see the same text.
+import { posts } from './data/misc.js'
+
 export const SITE_URL = 'https://rajdeep-g.github.io'
 
 export const routes = {
@@ -28,6 +30,14 @@ export const routes = {
     description:
       'Peer-reviewed publications by Rajdeep Ghosh (IIT Kharagpur), including papers at USENIX Security 2025 and USENIX Security 2026.',
   },
+  '/misc': {
+    title: 'Misc | Rajdeep Ghosh, IIT Kharagpur',
+    description: 'Conference trips, talks, experiences and photos from Rajdeep Ghosh, Ph.D. student at IIT Kharagpur.',
+  },
+  // One entry per post in src/data/misc.js, so each post is prerendered and in the sitemap.
+  ...Object.fromEntries(
+    posts.map((p) => [`/misc/${p.slug}`, { title: `${p.title} | Rajdeep Ghosh`, description: p.excerpt }]),
+  ),
 }
 
 export const notFound = { title: 'Page not found | Rajdeep Ghosh', description: 'This page does not exist.' }
