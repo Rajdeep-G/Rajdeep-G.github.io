@@ -7,6 +7,7 @@ import Page, { Tag } from '../components/Page.jsx'
 import Lightbox from '../components/Lightbox.jsx'
 import NotFound from './NotFound.jsx'
 import { sortedPosts, formatDate } from '../data/misc.js'
+import ShareButton from '../components/ShareButton.jsx'
 
 // Turns **bold** and [text](url) inside a paragraph string into elements.
 function Inline({ text }) {
@@ -62,6 +63,7 @@ function PostArticle({ post, index, linkState, replace = false }) {
           {post.location && (
             <span className="inline-flex items-center gap-1.5">
               <MapPin size={15} /> {post.location}
+              <ShareButton title={post.title} path={`/misc/${post.slug}`} />
             </span>
           )}
         </div>

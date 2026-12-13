@@ -62,6 +62,35 @@ export const posts = [
       },
     ],
   },
+  {
+    slug: "asiaccs-2026",
+    title: "Organizing ACM AsiaCCS 2026",
+    date: "2026-06-05",
+    location: "The Chancery Pavilion, Bangalore, India",
+    tags: ["conference", "ACM AsiaCCS", "organizing-committee"],
+    cover: "/images/asiaccs-2026/3.jpg",
+    excerpt:
+      "A behind-the-scenes look at helping organize ACM AsiaCCS 2026, one of the major security conferences in Asia.",
+    body: [
+      "**ACM AsiaCCS** (the ACM Asia Conference on Computer and Communications Security) is one of the leading security conferences in Asia, bringing together researchers from academia and industry to present work across systems, network, software and usable security and privacy. The 2026 edition was a few packed days of paper sessions, keynotes and workshops.",
+      { image: "/images/asiaccs-2026/3.jpg", caption: "At ACM AsiaCCS 2026" },
+
+      "This year I served on the **organizing committee**, my first time seeing a major security conference from the other side. That meant weeks of planning before the event, and then making sure everything ran smoothly for speakers and attendees once it began.",
+      {
+        gallery: ["/images/asiaccs-2026/4.jpg", "/images/asiaccs-2026/5.jpg", "/images/asiaccs-2026/7.jpeg"],
+        caption: "Sessions, keynotes and the venue",
+      },
+
+      "Most of my time went into **heading the student volunteer team**: planning shifts, assigning people to registration, session rooms and help desks, and being the go-to person whenever something needed fixing on the spot. Coordinating a large team across parallel sessions taught me a lot about planning and staying calm under pressure, and the volunteers were fantastic throughout.",
+      {
+        image: "/images/asiaccs-2026/1.jpg",
+        caption: "The organizing team and volunteers",
+      },
+      "A big thank you to the organizing team and every volunteer who made it happen. I'm proud to have been a small part of it!",
+      { image: "/images/asiaccs-2026/8.jpg", caption: "My organizing committee badge" },
+
+    ],
+  },
 ];
 // Newest first.
 export const sortedPosts = [...posts].sort((a, b) =>
