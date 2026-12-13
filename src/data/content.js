@@ -268,7 +268,7 @@ export const projects = [
 export const publications = [
   {
     title:
-      "[To appear] 'The Most Frustrating Thing I've Ever Worked On': Data-driven Understanding of Developer Challenges in Consent Management Implementation within Web Ecosystem",
+      '[To appear] “The Most Frustrating Thing I\'ve Ever Worked On”: Data-driven Understanding of Developer Challenges in Consent Management Implementation within Web Ecosystem',
     authors: ['Gayatri Priyadarsini Kancherla', 'Subhrajit Das', 'Rajdeep Ghosh',  'Mainack Mondal','Abhishek Bichhawat'],
     venue: 'USENIX Security 2027',
     year: 2027,
